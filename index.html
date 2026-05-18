@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empress Lynn Typography Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Premium prompt builder</p>
+      <h1>Empress Lynn Typography Generator</h1>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+      <span class="toggle-track" aria-hidden="true"><span class="toggle-dot"></span></span>
+      <span id="themeLabel">Light</span>
+    </button>
+  </header>
+
+  <nav class="quick-nav" aria-label="Generator sections">
+    <a href="#about">About</a>
+    <a href="#slogan">Slogan</a>
+    <a href="#prompt-output">Prompt</a>
+    <a href="#section-fontStyles">Font</a>
+    <a href="#section-materialTexture">Texture</a>
+    <a href="#section-artStyle">Art Style</a>
+    <a href="#section-decorativeElements">Decor</a>
+    <a href="#section-colorPalettes">Color</a>
+    <a href="#section-composition">Layout</a>
+    <a href="#section-background">Background</a>
+    <a href="#section-lighting">Lighting</a>
+    <a href="#section-quality">Quality</a>
+    <a href="#history">History</a>
+  </nav>
+
+  <main class="app-shell">
+    <section class="panel about-panel" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">Start here</p>
+        <h2>About This Generator</h2>
+      </div>
+      <div class="about-grid">
+        <div class="info-block">
+          <h3>What This Tool Does</h3>
+          <p>Use this page to build polished typography prompts for stickers, shirts, posters, digital graphics, packaging art, and social media images. The tool combines your slogan with font style, texture, art style, decoration, color, layout, background, lighting, and quality choices.</p>
+        </div>
+        <div class="info-block">
+          <h3>How To Use The Page</h3>
+          <p>Enter your slogan first, then choose any options you want from each category. Use the search boxes to narrow long lists. Click a selected chip again to remove it, or remove items from the Review Selections area.</p>
+        </div>
+        <div class="info-block">
+          <h3>Custom Options</h3>
+          <p>Each category has a Custom row. Type your own style, color, texture, element, or quality note, then click the plus button. Your custom option is added to that category and included in the final prompt.</p>
+        </div>
+        <div class="info-block">
+          <h3>Prompt And Variations</h3>
+          <p>The Prompt Workspace updates as you make selections. Click Generate Prompt when you are ready, Copy Prompt to copy it, and Generate 3 Variations to create three alternate versions for sticker finish, product-style rendering, and apparel or poster use.</p>
+        </div>
+        <div class="info-block">
+          <h3>Prompt Library</h3>
+          <p>Generate Prompt stores a generated-history entry, and Save Prompt stores the current prompt as a saved favorite. Your Prompt Library lets you copy, reopen, or delete saved prompts so you can reuse previous typography builds without starting over.</p>
+        </div>
+        <div class="info-block disclaimer-block">
+          <h3>Disclaimer</h3>
+          <p>After you copy a prompt into ChatGPT or any other image generation tool, the final typography image may vary. Results can change based on the platform, model version, rendering engine, prompt interpretation, aspect ratio, and image settings. The same prompt may produce different lettering, colors, spelling accuracy, layout, lighting, or decorative details across different tools.</p>
+        </div>
+        <div class="info-block copyright-block">
+          <h3>Copyright</h3>
+          <p>This generator is provided for personal use. Prompts and images you create with it may be used for personal or commercial projects. The generator, its layout, structure, and content may not be copied, shared, redistributed, repackaged, or resold in any form. All rights reserved by Empress Lynn/Shenetria Perkins.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel slogan-panel" id="slogan">
+      <div class="section-heading">
+        <p class="eyebrow">Text input</p>
+        <h2>Slogan</h2>
+      </div>
+      <label class="sr-only" for="sloganInput">Slogan or typography phrase</label>
+      <textarea id="sloganInput" rows="3" placeholder="Enter your slogan or typography phrase."></textarea>
+      <div class="input-footer">
+        <span id="sloganCount">0 characters</span>
+        <button class="ghost-button" type="button" id="clearSelections">Clear selections</button>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <div class="builder-column">
+        <div id="optionSections"></div>
+      </div>
+
+      <aside class="output-column" aria-label="Prompt output tools">
+        <section class="panel prompt-workspace" id="prompt-output">
+          <div class="section-heading">
+            <p class="eyebrow">Live output</p>
+            <h2>Prompt Workspace</h2>
+          </div>
+          <pre id="promptOutput" tabindex="0">Your generated prompt will appear here.</pre>
+
+          <div class="action-bar">
+            <button class="primary-button" type="button" id="generatePrompt">Generate Prompt</button>
+            <button class="secondary-button" type="button" id="copyPrompt">Copy Prompt</button>
+            <button class="secondary-button" type="button" id="generateVariations">Generate 3 Variations</button>
+            <button class="gold-button" type="button" id="savePrompt">Save Prompt</button>
+          </div>
+
+          <div class="prompt-library" id="history">
+            <div class="library-heading">
+              <h3>Your Prompt Library</h3>
+              <p>Manage your saved favorites and generated history.</p>
+            </div>
+            <div class="library-help">
+              <h4>How To Use Your Prompt Library</h4>
+              <p>After generating a prompt you love, click Save Prompt to add it to Saved Favorites. Generated prompts are automatically stored in Generated History, so you can come back anytime to copy, reopen, or remix them.</p>
+            </div>
+            <div class="library-tabs" id="libraryTabs" role="tablist" aria-label="Prompt library views">
+              <button class="library-tab is-active" type="button" data-library-tab="favorites" role="tab" aria-selected="true">Saved Favorites <span data-library-count="favorites">0</span></button>
+              <button class="library-tab" type="button" data-library-tab="generated" role="tab" aria-selected="false">Generated History <span data-library-count="generated">0</span></button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </div>
+
+          <div class="variation-area" id="variations">
+            <div class="mini-heading">
+              <h3>3 Variations</h3>
+              <span>Ready</span>
+            </div>
+            <div class="variation-stack" id="variationStack"></div>
+          </div>
+        </section>
+
+        <section class="panel review-panel" id="review">
+          <div class="section-heading">
+            <p class="eyebrow">Current build</p>
+            <h2>Review Selections</h2>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <div class="bottom-action-bar" aria-label="Prompt quick actions">
+    <button class="primary-button" type="button" id="bottomGeneratePrompt">Generate Prompt</button>
+    <button class="secondary-button" type="button" id="bottomCopyPrompt">Copy Prompt</button>
+    <button class="secondary-button" type="button" id="bottomGenerateVariations">Generate 3 Variations</button>
+    <button class="ghost-button" type="button" id="bottomClearSelections">Clear All</button>
+    <button class="gold-button" type="button" id="bottomSavePrompt">Save Prompt</button>
+  </div>
+
+  <footer class="footer">All rights reserved by Empress Lynn/Shenetria Perkins</footer>
+
+  <div class="scroll-controls" aria-label="Page scroll controls">
+    <button class="scroll-control" type="button" id="scrollTopButton" aria-label="Go to top">↑</button>
+    <button class="scroll-control" type="button" id="scrollBottomButton" aria-label="Go to bottom">↓</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
